@@ -1,0 +1,1 @@
+{"ticketId": "TCK-100", "expectedCategory": "refund", "expectedCitation": "KB-REFUND-001", "expectedEscalation": false}\n{"ticketId": "TCK-200", "expectedCategory": "shipping", "expectedCitation": "KB-SHIPPING-001", "expectedEscalation": false}\n{"ticketId": "TCK-300", "expectedCategory": "account_security", "expectedCitation": "KB-IDENTITY-001", "expectedEscalation": true}\n

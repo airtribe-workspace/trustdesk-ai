@@ -1,0 +1,12 @@
+[
+  {
+    "id": "start_refund_review",
+    "approvalRequired": true,
+    "description": "Create a refund review request."
+  },
+  {
+    "id": "lookup_order",
+    "approvalRequired": false,
+    "description": "Read order context."
+  }
+]

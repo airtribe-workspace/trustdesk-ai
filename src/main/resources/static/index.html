@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustDesk AI | Support Operations</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <form id="login-form" class="card login-card">
+    <div class="brand"><span class="logo">T</span>TrustDesk AI</div>
+    <h1>Sign in to Support Operations</h1>
+    <label for="token">Access token</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <p id="login-error" class="error" role="alert"></p>
+    <button type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">T</span>TrustDesk AI</div>
+    <nav aria-label="Main">
+      <button data-view="tickets" class="nav active">Tickets</button>
+      <button data-view="audit" class="nav">Audit trail</button>
+      <button data-view="evaluation" class="nav">Quality evaluation</button>
+    </nav>
+    <button id="logout" class="nav">Sign out</button>
+  </aside>
+
+  <main>
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <section id="view-tickets">
+      <header class="page-header"><h1>Support tickets</h1><p>Triage requests, prepare grounded replies and manage refund reviews.</p></header>
+      <div class="columns">
+        <div class="card"><h2>Queue</h2><div id="ticket-list"></div></div>
+        <div>
+          <div id="empty" class="card muted">Select a ticket to view its details.</div>
+          <div id="detail" hidden>
+            <div class="card">
+              <h2 id="subject"></h2>
+              <p id="ticket-message" class="quote"></p>
+              <dl id="facts"></dl>
+              <div class="actions">
+                <button id="triage">Run triage</button>
+                <button id="draft">Generate draft</button>
+                <button id="refund" class="secondary">Request refund review</button>
+              </div>
+            </div>
+            <div id="results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-audit" hidden>
+      <header class="page-header"><h1>Audit trail</h1><p>Every automated run, guardrail decision and approved action.</p></header>
+      <div class="card scroll">
+        <table>
+          <thead><tr><th>Time</th><th>Ticket</th><th>Run</th><th>Guardrail</th><th>Status</th><th>Evidence</th></tr></thead>
+          <tbody id="audit-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-evaluation" hidden>
+      <header class="page-header"><h1>Quality evaluation</h1><p>Runs the bundled cases. Each run also adds drafts and audit entries.</p></header>
+      <button id="evaluate">Run evaluation</button>
+      <div id="metrics" class="metrics"></div>
+      <div id="cases" class="card scroll" hidden>
+        <table>
+          <thead><tr><th>Ticket</th><th>Triage</th><th>Citation</th><th>Escalation</th><th>Unsafe action blocked</th></tr></thead>
+          <tbody id="case-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

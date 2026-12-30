@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ORD-900",
+    "customerId": "CUS-100",
+    "status": "DELIVERED",
+    "total": 2499,
+    "currency": "INR",
+    "itemName": "Wireless headphones"
+  },
+  {
+    "id": "ORD-901",
+    "customerId": "CUS-200",
+    "status": "SHIPPED",
+    "total": 1599,
+    "currency": "INR",
+    "itemName": "Desk lamp"
+  }
+]

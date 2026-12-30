@@ -1,0 +1,14 @@
+[
+  {
+    "id": "CUS-100",
+    "name": "Aarav Mehta",
+    "email": "aarav@example.test",
+    "verified": true
+  },
+  {
+    "id": "CUS-200",
+    "name": "Mira Shah",
+    "email": "mira@example.test",
+    "verified": false
+  }
+]

@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trustdesk
+      POSTGRES_USER: trustdesk
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-trustdesk}
+    volumes:
+      - trustdesk_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustdesk -d trustdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/trustdesk
+      DB_USERNAME: trustdesk
+      DB_PASSWORD: ${DB_PASSWORD:-trustdesk}
+      APP_API_TOKEN: ${APP_API_TOKEN:-trustdesk-api-token}
+    ports:
+      - "8080:8080"
+
+volumes:
+  trustdesk_db_data:
